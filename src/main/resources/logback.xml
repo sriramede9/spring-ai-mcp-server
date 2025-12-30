@@ -1,0 +1,18 @@
+<configuration>
+
+    <appender name="STDERR" class="ch.qos.logback.core.ConsoleAppender">
+        <target>System.err</target>
+        <encoder>
+            <pattern>%msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <root level="ERROR">
+        <appender-ref ref="STDERR"/>
+    </root>
+
+    <!-- Silence MCP startup logs entirely -->
+    <logger name="org.springframework.ai.mcp" level="ERROR"/>
+    <logger name="org.springframework" level="ERROR"/>
+
+</configuration>
